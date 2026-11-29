@@ -33,3 +33,6 @@ Git-зеркало сайта gemstone.md: воркер Cloudflare `gemstone-pub
 
 ## Подключение Workers Builds (позже)
 См. отчёт в чате; кратко: тот же воркер, ветка `main`, build без шагов, deploy-команда без ассетов (`wrangler versions upload`, не `deploy`), non-production branch builds — превью, отдельный API-токен с минимальными правами, секреты не в git.
+
+## Юридические страницы (29.11.2026)
+`worker/legal.js` — Политика конфиденциальности и Условия использования (RU/RO/EN), нужны для приложения TikTok. Адреса: `/kabinet/privacy/`, `/kabinet/terms/` (+ `/ro`, `/en`). Лежат под `/kabinet/*` намеренно: этот префикс уже в `run_worker_first`, а изменить `run_worker_first` без полной выкладки ассетов нельзя (версия/PUT с `keep_assets` игнорирует `assets.config`). Чистые `/privacy/`, `/terms/` — только после снятия запрета на выкладку ассетов. Выложено прямым PUT в `gemstone-public` (деплой `3dd277ee…`); `settings.json` → `content_etag` устарел, перед следующим `deploy_code.mjs` сделать `pull_live.mjs`. Откат: версия 78 `44cfc1dd-4be2-4193-9874-82a1a3876e43`.

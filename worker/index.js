@@ -16,6 +16,7 @@ import { handleKabinet } from "./kabinet_page.js";
 import { watch as payWatch, payGo, genCallback } from "./payments.js";
 import { journalSync } from "./journal_sync.js";
 import { handleSeo, seoSitemap, SEO_RE } from "./seo.js";
+import { handleLegal } from "./legal.js";
 import { loadIndex } from "./journal.js";
 // отдаётся воркером, а не ASSETS (25.11.2026): полного зеркала статики в сессии нет, поэтому изменённые файлы вшиты в код (text modules)
 import SHOP_JS from "./shop.js.txt";
@@ -41,6 +42,8 @@ export default {
   },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    // юридические страницы: /kabinet/privacy/, /kabinet/terms/ (+ /ro, /en)
+    { const lg = handleLegal(request); if (lg) return lg; }
 
     // личный кабинет «Мой космос» (E1): API входа/профиля и страницы /kabinet/ (+ /ro, /en)
     // поисковые страницы: камни, камень по дате рождения, знаки (+ /ro, /en)
