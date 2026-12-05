@@ -4,7 +4,7 @@
 
 export const LEGAL_RE = /^(\/ro|\/en)?\/kabinet\/(privacy|terms)\/?$/;
 
-const EMAIL = "arax2015@gmail.com";
+const EMAIL = "info@gemstone.md";
 const IDNO = "1025600024105";
 const UPDATED = { ru: "Редакция от 29 ноября 2026 г.", ro: "Ediția din 29 noiembrie 2026", en: "Last updated: 29 November 2026" };
 const ADDR = {

@@ -36,3 +36,6 @@ Git-зеркало сайта gemstone.md: воркер Cloudflare `gemstone-pub
 
 ## Юридические страницы (29.11.2026)
 `worker/legal.js` — Политика конфиденциальности и Условия использования (RU/RO/EN), нужны для приложения TikTok. Адреса: `/kabinet/privacy/`, `/kabinet/terms/` (+ `/ro`, `/en`). Лежат под `/kabinet/*` намеренно: этот префикс уже в `run_worker_first`, а изменить `run_worker_first` без полной выкладки ассетов нельзя (версия/PUT с `keep_assets` игнорирует `assets.config`). Чистые `/privacy/`, `/terms/` — только после снятия запрета на выкладку ассетов. Выложено прямым PUT в `gemstone-public` (деплой `3dd277ee…`); `settings.json` → `content_etag` устарел, перед следующим `deploy_code.mjs` сделать `pull_live.mjs`. Откат: версия 78 `44cfc1dd-4be2-4193-9874-82a1a3876e43`.
+
+### 05.12.2026: контакт в политике конфиденциальности
+Контактный адрес в `worker/legal.js` — info@gemstone.md (пересылка на владельца). Выложено новой версией 82 (`c21f7eb9-7c9d-4bd3-af4f-fb1280316c55`) через API (POST versions + deployment 100%), `keep_assets`, секреты сохранены (`keep_bindings`). Предыдущая версия для отката: `3dd277ee-fcbf-4a96-868d-312180034e98`.
